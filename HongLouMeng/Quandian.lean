@@ -93,7 +93,9 @@ private def «立段» («回名» «事名» «终名» «可行名» : String)
     | some '◎' =>
       match «识句» «句» with
       | none =>
-        logErrorAt l m!"此句不识：「{«句»}」。相近的说法有：{«荐说法» «句»}"; «有误» := true
+        if let some q := «不识之实» «句».toList then logErrorAt l m!"引号里的事不识：「{q}」"
+        else logErrorAt l m!"此句不识：「{«句»}」。相近的说法有：{«荐说法» «句»}"
+        «有误» := true
       | some e => match «走» d.«今世» e with
         | none => throwErrorAt l m!"此事走不通：「{«句»}」。{«缘故» d.«今世» e}。"
         | some w => d := { d with «今世» := w, «事列» := d.«事列» ++ [e] }
