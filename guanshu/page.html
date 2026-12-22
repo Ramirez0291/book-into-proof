@@ -14,7 +14,7 @@
 --jiang:light-dark(#7b1027,#560b1b);--yu:#d3f0e2;--zhu:light-dark(#c4122f,#ff7c86);--qing:light-dark(#17579c,#86bdf5)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:150px}
+html{scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 "Noto Serif SC","Songti SC","STSong","SimSun",serif;overflow-x:clip}
 .kai{font-family:"LXGW WenKai","Kaiti SC","STKaiti","KaiTi","Noto Serif SC",serif}
 h1,h2,h3,p,ul{margin:0}ul{padding:0;list-style:none}
@@ -26,11 +26,18 @@ button{cursor:pointer;background:none;border:0}
 .in{max-width:1180px;margin:auto}
 [hidden]{display:none!important}
 
+body{display:grid;grid-template-columns:236px minmax(0,1fr)}
 #ding{position:sticky;top:0;z-index:5}
-nav{background:var(--jiang);color:#fff;border-bottom:1px solid rgba(255,255,255,.18)}
-nav .in{display:flex;gap:4px;overflow-x:auto;padding:0 max(5vw,16px);max-width:none}
-nav a{flex:none;color:#fff;text-decoration:none;padding:9px 13px;min-height:46px;opacity:.78}
-nav a[aria-current]{opacity:1;font-weight:900;box-shadow:inset 0 -4px var(--yu)}
+#bar{display:none}
+nav{position:sticky;top:0;align-self:start;height:100vh;height:100dvh;overflow-y:auto;overscroll-behavior:contain;background:var(--jiang);color:#fff;border-right:1px solid rgba(255,255,255,.2);scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.35) transparent}
+nav a{display:block;color:#fff;text-decoration:none;padding:9px 18px;line-height:1.5;border-left:4px solid transparent}
+nav a:hover{background:rgba(255,255,255,.09)}
+nav a[aria-current]{font-weight:900;border-left-color:var(--yu);background:rgba(255,255,255,.14)}
+nav a small{display:block;font-size:13px;font-weight:400;opacity:.8}
+nav a:focus-visible{outline-color:var(--yu);outline-offset:-3px}
+#san{position:sticky;top:0;z-index:1;background:var(--jiang);padding:10px 0;border-bottom:1px solid rgba(255,255,255,.2)}
+#mu{padding:8px 0 30px}
+#zhe{display:none}
 
 #juan{background:var(--jiang);color:#fff}
 #juan h1{font-size:clamp(32px,5.2vw,52px);line-height:1.15;font-weight:900;word-break:keep-all}
@@ -57,7 +64,7 @@ nav a[aria-current]{opacity:1;font-weight:900;box-shadow:inset 0 -4px var(--yu)}
 #bang ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px 40px}
 #bang b{display:block;font-size:18px}
 
-#du .in{display:grid;grid-template-columns:minmax(0,40em) minmax(270px,340px);gap:64px;justify-content:center;align-items:start}
+#du .in{display:grid;grid-template-columns:minmax(0,40em) minmax(270px,340px);gap:clamp(36px,4vw,64px);justify-content:center;align-items:start}
 #du header{margin-bottom:30px}
 #du h1{font-size:clamp(30px,4.4vw,44px);line-height:1.3;font-weight:900}
 #du header p{font-size:19px;line-height:1.7}
@@ -74,7 +81,7 @@ nav a[aria-current]{opacity:1;font-weight:900;box-shadow:inset 0 -4px var(--yu)}
 .ju.duan{opacity:.42;text-decoration:line-through;-webkit-text-emphasis:none;text-emphasis:none}
 .ju.chou{text-decoration:line-through 3px;}
 .ju.on.duan{opacity:1}
-#pi{position:sticky;top:110px;max-height:calc(100vh - 130px);overflow:auto;border-top:4px solid var(--zhu);padding-top:14px;font-size:16px;line-height:1.7}
+#pi{position:sticky;top:70px;max-height:calc(100vh - 90px);overflow:auto;border-top:4px solid var(--zhu);padding-top:14px;font-size:16px;line-height:1.7}
 #pi h2{font-size:21px;line-height:1.5;font-weight:900}
 #pi h3{font-size:15px;margin-top:16px;font-weight:600}
 #pi .y h3{color:var(--qing)}#pi .g h3{color:var(--zhu)}
@@ -120,20 +127,37 @@ pre{overflow-x:auto;background:var(--wash);padding:14px;font:14px/1.7 ui-monospa
 #ce .ming small{color:var(--soft);font-weight:400;font-size:14px}
 footer{background:var(--jiang);color:#fff;font-size:15px}
 footer a{color:#fff}
-@media(max-width:900px){
-#du .in{display:block}
-#pi{position:fixed;inset:auto 0 0;top:auto;z-index:6;max-height:52vh;background:var(--bg);padding:12px 18px 22px;box-shadow:0 -6px 30px rgba(40,0,10,.28)}
+@media(max-width:1100px){
+#du .in{display:block}#ye{max-width:40em;margin:auto}
+#pi{position:fixed;inset:auto 0 0 236px;top:auto;z-index:6;max-height:52vh;background:var(--bg);padding:12px 18px 22px;box-shadow:0 -6px 30px rgba(40,0,10,.28)}
 #pi.kong{display:none}
 #guan{display:block;float:right;min-height:44px;min-width:44px;font-size:15px;color:var(--soft)}
-.chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:3px 16px 8px}.chips button{flex:none}
+}
+@media(max-width:900px){
+html{scroll-padding-top:112px}
+body{display:block}
+#pi{left:0}
+#bar{display:flex;align-items:center;gap:14px;background:var(--jiang);color:#fff;padding:4px 16px;border-bottom:1px solid rgba(255,255,255,.2)}
+#bar button{border:1px solid rgba(255,255,255,.55);border-radius:6px;padding:3px 16px;min-height:44px}
+#bar button:focus-visible{outline-color:var(--yu)}
+#bar b{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+nav{position:fixed;inset:0 auto 0 0;z-index:9;width:min(82vw,300px);visibility:hidden;transform:translateX(-100%);transition:transform .2s,visibility .2s}
+.kai1 nav{visibility:visible;transform:none}
+.kai1 #zhe{display:block;position:fixed;inset:0;z-index:8;background:rgba(20,0,5,.55)}
+nav a{padding-block:11px}
 #dai{flex-wrap:nowrap;font-size:14px;justify-content:space-between}#dai button{flex:none}
+.chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:3px 16px 8px}.chips button{flex:none}
 .wen{font-size:18px}.wen .yin{padding-inline:1em 0;font-size:19px}
 }
+@media(prefers-reduced-motion:reduce){nav{transition:none}}
 .wen .yin{text-indent:-1em;margin-inline-start:1em}
 </style>
 </head>
 <body>
-<div id="ding"><nav aria-label="目录"><div class="in" id="mu"></div></nav>
+<nav id="ce1" aria-label="目录"><div id="san"></div><div id="mu"></div></nav>
+<div id="zhe"></div>
+<div id="you">
+<div id="ding"><div id="bar"><button id="kai" aria-expanded="false" aria-controls="ce1">目录</button><b id="zai"></b></div>
 <div id="dai" hidden></div></div>
 
 <main>
@@ -173,12 +197,13 @@ footer a{color:#fff}
 </main>
 
 <footer class="band"><div class="in">底本用庚辰本，正文为浅近文言的重写，楷体为原文引句。因果只算写进律条的前提，人情世故里未曾写明的，不在其内。全书的律条与证明用 Lean 4 写成，见<a href="https://github.com/Ramirez0291/book-into-proof">项目仓库</a>。</div></footer>
+</div>
 
 <script>
 {
 const D=/*全书数据*/null;
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const S=D.事,H=D.回,C='一二三四五六七八九十';
+const S=D.事,H=D.回;
 S.forEach(e=>e.果=[]);
 S.forEach((e,i)=>e.因.forEach(c=>{if(!S[c.事].果.includes(i))S[c.事].果.push(i)}));
 const at=t=>S.findIndex(e=>e.文===t);
@@ -187,17 +212,23 @@ let sel=xs.length?xs[0][1]:0,out=-1,cur=0,pick=-1;
 const hn=i=>H[S[i].回-1].号;
 const go=(i,t='')=>`<li><button class="go" data-ju="${i}">${esc(S[i].文)}${t?`<br><small>${t}</small>`:''}</button></li>`;
 
-$('mu').innerHTML=[['juan','因果图'],...H.map((h,i)=>['hui-'+(i+1),h.号]),['jiapu','家谱'],['panci','判词']].map(([a,b])=>`<a href="#${a}">${b}</a>`).join('');
+$('san').innerHTML=[['juan','因果图'],['jiapu','家谱'],['panci','判词']].map(([a,b])=>`<a href="#${a}">${b}</a>`).join('');
+$('mu').innerHTML=H.map((h,i)=>`<a href="#hui-${i+1}">${h.号}${h.目.map(t=>`<small>${esc(t)}</small>`).join('')}</a>`).join('');
+/* 窄屏上，目录是从左边拉出来的抽屉 */
+const drawer=on=>{if(document.body.classList.contains('kai1')===on)return;document.body.classList.toggle('kai1',on);$('kai').setAttribute('aria-expanded',on);(on?$('ce1').querySelector('[aria-current]'):$('kai')).focus()};
+$('kai').addEventListener('click',()=>drawer(true));$('zhe').addEventListener('click',()=>drawer(false));$('ce1').addEventListener('click',e=>{if(e.target.closest('a'))drawer(false)});
 
 /* 因果图 */
 function draw(){
   const v=$('tu'),w=v.clientWidth,h=v.clientHeight;if(!w)return;
   const m=8,by=h-34,n=S.length,far=Math.max(...S.flatMap((e,i)=>e.因.map(c=>i-c.事))),X=i=>m+(w-2*m)*(i+.5)/n,on=new Set([sel,...S[sel].牵]);
   const arc=(a,b)=>{const t=(by-12)*((b-a)/far)**.75;return`M${X(a).toFixed(1)} ${by}C${X(a).toFixed(1)} ${(by-t*1.3).toFixed(1)} ${X(b).toFixed(1)} ${(by-t*1.3).toFixed(1)} ${X(b).toFixed(1)} ${by}`};
-  let dim='',hot='',lab='';
+  let dim='',hot='',lab='',edge=0;
   S.forEach((e,i)=>new Set(e.因.map(c=>c.事)).forEach(j=>{on.has(i)&&on.has(j)?hot+=arc(j,i):dim+=arc(j,i)}));
   H.forEach((c,k)=>{const f=S.findIndex(e=>e.回===k+1),l=S.findLastIndex(e=>e.回===k+1);if(f<0)return;
-    const a=X(f-.5),b=X(l+.5);lab+=`<line x1="${a+2}" x2="${b-2}" y1="${by+7}" y2="${by+7}" stroke="#fff" stroke-opacity=".55" stroke-width="2"/><text x="${(a+b)/2}" y="${by+26}" text-anchor="middle">${w<620?C[k]:c.号}</text>`});
+    const a=X(f-.5),b=X(l+.5),g=Math.min(2,(b-a)/6),mid=(a+b)/2;
+    const t=[c.号,c.号.slice(1,-1)].find(t=>t.length*7+3<=(b-a)/2)||c.号.slice(1,-1),at=Math.min(mid,w-t.length*7-1),fit=at-t.length*7>edge;if(fit)edge=at+t.length*7+4;
+    lab+=`<line x1="${a+g}" x2="${b-g}" y1="${by+7}" y2="${by+7}" stroke="#fff" stroke-opacity=".55" stroke-width="2"/>${fit?`<text x="${at}" y="${by+26}" text-anchor="middle">${t}</text>`:''}`});
   v.innerHTML=`<path d="${dim}" fill="none" stroke="#fff" stroke-opacity=".2"/><path d="${hot}" fill="none" stroke="#d3f0e2" stroke-width="2.4"/>`+S.map((e,i)=>`<circle cx="${X(i)}" cy="${by}" r="${i===sel?8:on.has(i)?4.5:1.5}" fill="${on.has(i)?'#d3f0e2':'#fff'}" fill-opacity="${on.has(i)?1:.5}"/>`).join('')+lab;
 }
 function home(){
@@ -242,7 +273,7 @@ function mark(){
   if(out>=0)s.innerHTML=`<span>已抽去「${esc(S[out].文)}」，全书 ${S[out].牵.length} 处走不通，本回 ${S[out].牵.filter(i=>S[i].回===cur).length} 处</span><button data-chou="${out}">放回去</button>`;
 }
 function turn(i){pick=i;const k='#hui-'+S[i].回;if(location.hash!==k){history.pushState(null,'',k);route(false)}else mark();
-  const x=$('s'+i);if(x){x.scrollIntoView({block:innerWidth<900?'start':'center'})}}
+  const x=$('s'+i);if(x){x.scrollIntoView({block:innerWidth<=1100?'start':'center'})}}
 
 /* 家谱 */
 const dead=new Set(D.亡),nv=new Set(D.女);
@@ -269,17 +300,18 @@ function route(top=true){
   ['juan','du','jia','pan'].forEach(x=>$('v-'+x).hidden=x!==v);
   if(k){if(pick>=0&&S[pick].回!==k)pick=-1;page(k)}
   mark();if(v==='juan')home();
-  document.querySelectorAll('#mu a').forEach(a=>{const on=a.hash==='#'+(k?h:v==='jia'?'jiapu':v==='pan'?'panci':'juan');on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');if(on)a.parentNode.scrollLeft=a.offsetLeft-60});
+  document.querySelectorAll('nav a').forEach(a=>{const on=a.hash==='#'+(k?h:v==='jia'?'jiapu':v==='pan'?'panci':'juan');if(!on)return a.removeAttribute('aria-current');a.setAttribute('aria-current','page');
+    $('zai').textContent=k?H[k-1].号:a.textContent;const n=$('ce1'),y=a.offsetTop;if(k&&(y<n.scrollTop+$('san').offsetHeight||y+a.offsetHeight>n.scrollTop+n.clientHeight))n.scrollTop=y-n.clientHeight/2});
   if(top)scrollTo(0,0);
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-xuan],[data-ju],[data-du],[data-pick],[data-chou],[data-guan]');if(!b)return;const d=b.dataset;
   if(d.xuan){sel=+d.xuan;$('zhao').value='';$('de').innerHTML='';home()}
   else if(d.ju)turn(+d.ju);
   else if(d.du){out=+d.du;turn(+d.du)}
-  else if(d.pick){pick=pick===+d.pick?-1:+d.pick;mark();if(pick>=0&&innerWidth<900&&b.getBoundingClientRect().bottom>innerHeight-$('pi').offsetHeight)b.scrollIntoView({block:'start'})}
+  else if(d.pick){pick=pick===+d.pick?-1:+d.pick;mark();if(pick>=0&&innerWidth<=1100&&b.getBoundingClientRect().bottom>innerHeight-$('pi').offsetHeight)b.scrollIntoView({block:'start'})}
   else if(d.chou){out=out===+d.chou?-1:+d.chou;mark()}
   else{pick=-1;mark()}});
-document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches?.('.ju')){e.preventDefault();e.target.click()}if(e.key==='Escape'&&pick>=0){pick=-1;mark()}});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches?.('.ju')){e.preventDefault();e.target.click()}if(e.key==='Escape'&&document.body.classList.contains('kai1'))drawer(false);else if(e.key==='Escape'&&pick>=0){pick=-1;mark()}});
 addEventListener('hashchange',()=>route());addEventListener('popstate',()=>route());
 route();
 }
