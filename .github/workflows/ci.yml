@@ -2,6 +2,7 @@ name: 逐回可证
 on:
   push:
   pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -16,4 +17,25 @@ jobs:
       - name: 编译全书
         run: lake build
       - name: 生成观书的网页
-        run: lake env lean guanshu/Daochu.lean && test -s _site/index.html
+        run: lake env lean guanshu/Daochu.lean && test -s _site/stone/index.html
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          path: _site
+  # 全书核验通过才发布；证明断了，网上仍是上一版
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

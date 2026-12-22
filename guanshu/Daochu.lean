@@ -3,7 +3,7 @@ import HongLouMeng
 /-!
 # 观书
 
-把全书导出成一张可以直接打开的网页 `_site/index.html`：
+把全书导出成一张可以直接打开的网页 `_site/stone/index.html`：
 
     lake build && lake env lean guanshu/Daochu.lean
 
@@ -136,9 +136,13 @@ unsafe def «导出» : CommandElabM Unit := do
   let «数据» := Json.mkObj [("回", toJson «回列»), ("事", toJson «事列»), ("亲", toJson «亲»), ("婚", toJson «婚»),
     ("亡", toJson «亡»), ("女", toJson «女»), ("判", toJson «判»)]
   let «页» ← IO.FS.readFile "guanshu/page.html"
-  IO.FS.createDirAll "_site"
-  IO.FS.writeFile "_site/index.html" («页».replace "/*全书数据*/null" («数据».compress.replace "</" "<\\/"))
-  logInfo s!"{«回列».size} 回，{«句».size} 圈句，已写入 _site/index.html"
+  IO.FS.createDirAll "_site/stone"
+  IO.FS.writeFile "_site/stone/index.html" («页».replace "/*全书数据*/null" («数据».compress.replace "</" "<\\/"))
+  -- 上一层暂时只有这一本书，直接转过去
+  IO.FS.writeFile "_site/index.html" <| "<!DOCTYPE html><html lang=\"zh-Hans\"><meta charset=\"utf-8\">" ++
+    "<title>石头记因果图</title><meta http-equiv=\"refresh\" content=\"0;url=stone/\">" ++
+    "<a href=\"stone/\">石头记因果图</a></html>\n"
+  logInfo s!"{«回列».size} 回，{«句».size} 圈句，已写入 _site/stone/index.html"
 
 #eval unsafe «导出»
 

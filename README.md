@@ -7,7 +7,7 @@
 
 ## 怎样看
 
-打开观书的网页，不必懂程序。
+打开 **[rami0291.com/book-into-proof/stone](https://rami0291.com/book-into-proof/stone/)**，不必懂程序。
 
 - **因果图**　抽去一句，看后文塌了多少。士隐若没有赠那五十两银子，雨村便做不成官，葫芦案也就判不出来。
 - **读书**　点一句带圈的话，旁边写着它从哪里来，又牵出什么。
@@ -34,7 +34,7 @@
 
 ```
 lake build                              # 逐回核验
-lake env lean guanshu/Daochu.lean       # 生成 _site/index.html
+lake env lean guanshu/Daochu.lean       # 生成 _site/stone/index.html
 ```
 
 只用 Lean 4 核心库。正文写在 `HongLouMeng/Hui/`，`◎` 开头的一行会被译成一件事，由 `decide` 证明全回走得通。
