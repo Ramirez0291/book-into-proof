@@ -3,13 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>石头记因果图</title>
-<meta name="description" content="用浅近文言重写《红楼梦》，底本用庚辰本。点一句，看它的前因后果；抽去一句，看后文塌了多少。">
-<meta property="og:title" content="石头记因果图">
-<meta property="og:description" content="用浅近文言重写《红楼梦》，底本用庚辰本。点一句，看它的前因后果；抽去一句，看后文塌了多少。">
+<title>石头记 · 观书</title>
+<meta name="description" content="昔日所书，皆为公理；今日所历，皆为证明。以 Lean 4 重写《红楼梦》，逐回可读，逐回可证。">
+<meta property="og:title" content="石头记 · 观书">
+<meta property="og:description" content="昔日所书，皆为公理；今日所历，皆为证明。以 Lean 4 重写《红楼梦》，逐回可读，逐回可证。">
 <meta property="og:url" content="https://rami0291.com/book-into-proof/stone/">
 <link rel="canonical" href="https://rami0291.com/book-into-proof/stone/">
-<meta name="claude:search" content="《石头记》（红楼梦）前几回的浅近文言读本，正文里画了朱圈的句子都经过机器核验。读者点一句，可以看它的前因后果；抽去一句，可以看后文哪些事走不通。另有家谱与太虚幻境判词总账。绛红底色上一张弧线图，像一部带批注的电子抄本，也可当作人物情节的因果时间线来看。">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;900&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/lxgwwenkai-regular.css">
 <style>
@@ -40,21 +39,26 @@ nav a:hover{background:rgba(255,255,255,.09)}
 nav a[aria-current]{font-weight:900;border-left-color:var(--yu);background:rgba(255,255,255,.14)}
 nav a small{display:block;font-size:13px;font-weight:400;opacity:.8}
 nav a:focus-visible{outline-color:var(--yu);outline-offset:-3px}
-#san{position:sticky;top:0;z-index:1;background:var(--jiang);padding:10px 0;border-bottom:1px solid rgba(255,255,255,.2)}
+#san{position:sticky;top:0;z-index:1;background:var(--jiang);padding:0 0 10px;border-bottom:1px solid rgba(255,255,255,.2)}
+#ti{padding:18px 18px 12px;border-bottom:1px solid rgba(255,255,255,.14);margin-bottom:8px}
+#ti b{display:block;font-size:21px;font-weight:900;letter-spacing:.14em;line-height:1.3}
+#ti small{display:block;font-size:12.5px;opacity:.72;letter-spacing:.08em;margin-top:2px}
 #mu{padding:8px 0 30px}
 #zhe{display:none}
 
 #juan{background:var(--jiang);color:#fff}
-#juan h1{font-size:clamp(32px,5.2vw,52px);line-height:1.15;font-weight:900;word-break:keep-all}
-#juan .say{margin:14px 0 22px;max-width:36em;opacity:.9}
+#juan .ti{font-size:clamp(15px,1.8vw,18px);letter-spacing:.14em;color:var(--yu);opacity:.92;margin-bottom:10px}
+#juan h1{font-size:clamp(28px,4.5vw,46px);line-height:1.22;font-weight:900;word-break:keep-all;text-wrap:balance}
+#juan .say{margin:14px 0 22px;max-width:38em;opacity:.88}
 .chips{display:flex;flex-wrap:wrap;gap:10px}
-.chips button{border:1px solid rgba(255,255,255,.5);border-radius:99px;padding:6px 17px;min-height:44px}
+.chips button{border:1px solid rgba(255,255,255,.48);border-radius:99px;padding:6px 17px;min-height:44px;transition:background .15s,border-color .15s}
+.chips button:hover{background:rgba(255,255,255,.1)}
 .chips button[aria-pressed=true]{background:var(--yu);color:#3b0712;border-color:var(--yu);font-weight:600}
-#tu{display:block;width:100%;height:clamp(230px,30vw,360px);margin-top:12px;touch-action:pan-y;cursor:pointer}
+#tu{display:block;width:100%;height:clamp(230px,30vw,360px);margin-top:14px;touch-action:pan-y;cursor:pointer}
 #tu text{fill:#fff;font-size:14px}
-#juan label{display:block;margin-top:14px;font-size:15px}
+#juan label{display:block;margin-top:14px;font-size:15px;opacity:.9}
 #zhao{display:block;width:min(100%,420px);margin-top:5px;padding:8px 14px;min-height:46px;font-size:16px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.5);border-radius:6px;color:#fff}
-#zhao::placeholder{color:rgba(255,255,255,.7)}
+#zhao::placeholder{color:rgba(255,255,255,.65)}
 #de{max-height:260px;overflow:auto;margin-top:6px;max-width:620px}
 #de button{display:block;width:100%;text-align:start;padding:8px 14px;min-height:44px;border-bottom:1px solid rgba(255,255,255,.2)}
 #ta h2{font-size:clamp(22px,3vw,32px);line-height:1.4;font-weight:900;text-wrap:balance}
@@ -67,7 +71,7 @@ nav a:focus-visible{outline-color:var(--yu);outline-offset:-3px}
 #bang{background:var(--wash)}
 #bang h2{font-size:26px;font-weight:900;margin-bottom:14px}
 #bang ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px 40px}
-#bang b{display:block;font-size:18px}
+#bang b{display:block;font-size:18px;margin-bottom:4px}
 
 #du .in{display:grid;grid-template-columns:minmax(0,40em) minmax(270px,340px);gap:clamp(36px,4vw,64px);justify-content:center;align-items:start}
 #du header{margin-bottom:30px}
@@ -129,7 +133,8 @@ pre{overflow-x:auto;background:var(--wash);padding:14px;font:14px/1.7 ui-monospa
 #ce .hua{font-size:15px;color:var(--soft);margin-top:4px}
 #ce .ci{font-size:20px;line-height:1.75;margin:12px 0}
 #ce .ming{margin-top:auto;padding-top:12px;font-weight:600;color:var(--zhu)}
-#ce .ming small{color:var(--soft);font-weight:400;font-size:14px}
+#ce .ming small{display:block;margin-top:4px;color:var(--soft);font-weight:400;font-size:14px}
+#ce .yin-tag{display:inline-block;margin-right:6px;padding:0 6px;border:1px solid var(--zhu);border-radius:3px;color:var(--zhu);font-size:13px;font-weight:600;line-height:1.5}
 footer{background:var(--jiang);color:#fff;font-size:15px}
 footer a{color:#fff}
 @media(max-width:1100px){
@@ -168,40 +173,41 @@ nav a{padding-block:11px}
 <main>
 <div id="v-juan">
 <section class="band" id="juan"><div class="in">
-<h1>抽去一句，看后文塌了多少</h1>
-<p class="say">一条弧线，连着一件事和它的前因。下面这些事，哪一件没有发生，《石头记》便写不下去？</p>
+<p class="ti kai">昔日所书，皆为公理。今日所历，皆为证明。</p>
+<h1>世人皆欲改其结局，却无人肯改其前提。</h1>
+<p class="say">弧线所系，皆为前因。试择一事抽去，观后文几处无以为继。</p>
 <div class="chips" id="xuan" role="group" aria-label="倘若"></div>
-<svg id="tu" role="img" aria-label="前几回所有圈句的因果弧线图，点弧线图上任意位置可选中最近的一句"></svg>
-<label for="zhao">或者自己挑一句</label><input id="zhao" type="search" autocomplete="off" placeholder="例如：摔了玉"><div id="de"></div>
+<svg id="tu" role="img" aria-label="卷中诸回圈句的因果弧线图，点选任意位置即取最近一句"></svg>
+<label for="zhao">或于卷中自择一句</label><input id="zhao" type="search" autocomplete="off" placeholder="譬如：摔了玉"><div id="de"></div>
 </div></section>
 <section class="band" id="ta" aria-live="polite"><div class="in"></div></section>
 <section class="band" id="bang"><div class="in">
-<h2>请您来挑错</h2>
+<h2>批阅与商榷</h2>
 <ul>
-<li><b>圈得对不对</b>正文里带圈的句子，都由机器逐句核验过前后是否说得通。哪一处圈错了，哪一处该圈而没有圈，翻开书页就能看见。</li>
-<li><b>判词怎么解</b>册子上每一首，我们只取了较通行的一种读法。您若另有高见，请写明依据，异说可以并存。</li>
-<li><b>引文合不合底本</b>底本用庚辰本，目前只据电子本校过，还没有对过影印本。每回末尾附有校记。</li>
+<li><b>正圈点</b>卷中朱圈之句，悉数经编译器核验前后因果。哪一处圈得过重，哪一处伏笔漏圈，展卷即可见分晓。</li>
+<li><b>辨判词</b>太虚幻境册中谜语，历来聚讼，此间暂取通行一解。若有高见，附依据即可，异说可并存。</li>
+<li><b>校引文</b>底本宗庚辰，目下仅据电子本对校，尚未复核影印本。异文具载于各回卷末校记。</li>
 </ul>
-<p class="note">意见写在<a href="https://github.com/Ramirez0291/book-into-proof/issues">这里</a>，用平常的话写即可，不必懂程序。</p>
+<p class="note">有所见教，请书于<a href="https://github.com/Ramirez0291/book-into-proof/issues">议题簿</a>，以寻常话直言即可，不必通晓代码。</p>
 </div></section>
 </div>
 
 <div id="v-du" hidden><section class="band" id="du"><div class="in"><article id="ye"></article><aside id="pi" aria-live="polite"></aside></div></section></div>
 
 <div id="v-jia" hidden><section class="band"><div class="in">
-<h1 class="big">书里说到的家谱</h1>
-<p class="lead">这张图是从圈句里推算出来的，书里还没有说到的人，这里也就没有。红框是女子，名字下加点的，到目前为止已经亡故。</p>
-<div class="scroll" id="shu" tabindex="0" aria-label="家谱，可左右滑动"></div>
+<h1 class="big">卷中世系</h1>
+<p class="lead">此谱不凭手画，悉数由圈句中的生卒婚嫁自行推演而成；书里未及之人，谱中亦不虚列。朱框为女子，名下加点者，至此回已故。</p>
+<div class="scroll" id="shu" tabindex="0" aria-label="世系，可左右滑动"></div>
 </div></section></div>
 
 <div id="v-pan" hidden><section class="band"><div class="in">
-<h1 class="big">太虚幻境的册子</h1>
+<h1 class="big">太虚幻境判词簿</h1>
 <p class="lead" id="zong"></p>
 <div id="ce"></div>
 </div></section></div>
 </main>
 
-<footer class="band"><div class="in">底本用庚辰本，正文为浅近文言的重写，楷体为原文引句。因果只算写进律条的前提，人情世故里未曾写明的，不在其内。全书的律条与证明用 Lean 4 写成，见<a href="https://github.com/Ramirez0291/book-into-proof">项目仓库</a>。</div></footer>
+<footer class="band"><div class="in">底本宗庚辰，正文以浅近文言重写，楷体为原文引句。因果唯计入律条之前提，人情世故所未明言者不在其内。全卷律条与证明以 Lean 4 写就，具见<a href="https://github.com/Ramirez0291/book-into-proof">项目仓库</a>。</div></footer>
 </div>
 
 <script>
@@ -212,12 +218,12 @@ const S=D.事,H=D.回;
 S.forEach(e=>e.果=[]);
 S.forEach((e,i)=>e.因.forEach(c=>{if(!S[c.事].果.includes(i))S[c.事].果.push(i)}));
 const at=t=>S.findIndex(e=>e.文===t);
-const xs=[['士隐没有赠那五十两','甄士隐赠给贾雨村五十两银子'],['丫鬟没有回头','那丫鬟回头看了雨村'],['元宵夜没有丢了英莲','霍启丢了英莲'],['贾敏还在世','贾氏夫人亡故了'],['宝玉不是衔玉而生','宝玉衔玉而生'],['葫芦庙没有失火','葫芦庙起了火'],['和尚没有送字给宝钗','癞头和尚送字给宝钗錾在金锁上'],['塾师那天没有走开','贾代儒命贾瑞代管家塾'],['贾瑞没有起那一念','贾瑞对王熙凤起了歹心'],['秦氏没有得病','秦可卿得了病']].map(([n,t])=>[n,at(t)]).filter(x=>x[1]>=0);
+const xs=[['士隐未赠那五十两','甄士隐赠给贾雨村五十两银子'],['丫鬟未曾回头','那丫鬟回头看了雨村'],['元宵夜未失英莲','霍启丢了英莲'],['贾敏犹在人世','贾氏夫人亡故了'],['宝玉非衔玉而生','宝玉衔玉而生'],['葫芦庙未曾失火','葫芦庙起了火'],['和尚未赠金锁字','癞头和尚送字给宝钗錾在金锁上'],['塾师当日未离席','贾代儒命贾瑞代管家塾'],['贾瑞未起那一念','贾瑞对王熙凤起了歹心'],['秦氏未曾得病','秦可卿得了病']].map(([n,t])=>[n,at(t)]).filter(x=>x[1]>=0);
 let sel=xs.length?xs[0][1]:0,out=-1,cur=0,pick=-1;
 const hn=i=>H[S[i].回-1].号;
 const go=(i,t='')=>`<li><button class="go" data-ju="${i}">${esc(S[i].文)}${t?`<br><small>${t}</small>`:''}</button></li>`;
 
-$('san').innerHTML=[['juan','因果图'],['jiapu','家谱'],['panci','判词']].map(([a,b])=>`<a href="#${a}">${b}</a>`).join('');
+$('san').innerHTML=`<div id="ti"><b>石头记</b><small>庚辰底本 · 逐回可证</small></div>`+[['juan','因果图'],['jiapu','世系'],['panci','判词']].map(([a,b])=>`<a href="#${a}">${b}</a>`).join('');
 $('mu').innerHTML=H.map((h,i)=>`<a href="#hui-${i+1}">${h.号}${h.目.map(t=>`<small>${esc(t)}</small>`).join('')}</a>`).join('');
 /* 窄屏上，目录是从左边拉出来的抽屉 */
 const drawer=on=>{if(document.body.classList.contains('kai1')===on)return;document.body.classList.toggle('kai1',on);$('kai').setAttribute('aria-expanded',on);(on?$('ce1').querySelector('[aria-current]'):$('kai')).focus()};
@@ -239,13 +245,13 @@ function draw(){
 function home(){
   $('xuan').innerHTML=xs.map(([n,i])=>`<button data-xuan="${i}" aria-pressed="${i===sel}">倘若${esc(n)}</button>`).join('');
   const e=S[sel],by={};e.牵.forEach(i=>(by[S[i].回]??=[]).push(i));
-  $('ta').firstElementChild.innerHTML=`<h2>抽去「${esc(e.文)}」，${e.牵.length?`后文有 ${e.牵.length} 处走不通`:'后文照旧走得通'}</h2>`+
-   (e.牵.length?`<div class="cols">${Object.entries(by).map(([k,v])=>`<div><h3>${H[k-1].号}</h3><ul>${v.map(i=>go(i)).join('')}</ul></div>`).join('')}</div>`:`<p class="note">到目前写成的几回为止，还没有别的事要靠它。</p>`)+
-   `<button class="btn" data-du="${sel}">带着这个「倘若」去读书</button><p class="note">点上面任意一句，翻到它在书中的位置。</p>`;
+  $('ta').firstElementChild.innerHTML=`<h2>若无「${esc(e.文)}」，${e.牵.length?`后文有 ${e.牵.length} 处无以为继`:'后文尚无所动'}</h2>`+
+   (e.牵.length?`<div class="cols">${Object.entries(by).map(([k,v])=>`<div><h3>${H[k-1].号}</h3><ul>${v.map(i=>go(i)).join('')}</ul></div>`).join('')}</div>`:`<p class="note">写至此回，尚无后事系于此句。</p>`)+
+   `<button class="btn" data-du="${sel}">执此「倘若」入卷</button><p class="note">点选上列任一句，即翻至卷中所在。</p>`;
   draw();
 }
 $('tu').addEventListener('click',e=>{const r=$('tu').getBoundingClientRect();sel=Math.max(0,Math.min(S.length-1,Math.floor((e.clientX-r.left-8)/(r.width-16)*S.length)));home()});
-$('zhao').addEventListener('input',()=>{const q=$('zhao').value.trim();$('de').innerHTML=q?(S.map((e,i)=>[e,i]).filter(([e])=>e.文.includes(q)).slice(0,30).map(([e,i])=>`<button data-xuan="${i}">${esc(e.文)}　${hn(i)}</button>`).join('')||'没有这一句，换一个词试试。'):''});
+$('zhao').addEventListener('input',()=>{const q=$('zhao').value.trim();$('de').innerHTML=q?(S.map((e,i)=>[e,i]).filter(([e])=>e.文.includes(q)).slice(0,30).map(([e,i])=>`<button data-xuan="${i}">${esc(e.文)}　${hn(i)}</button>`).join('')||'卷中未见此句。'):''});
 new ResizeObserver(draw).observe($('tu'));
 
 /* 读书 */
@@ -259,28 +265,28 @@ function page(k){
     else p+=l.类==='圈'?`<span class="ju" id="s${l.事}" role="button" tabindex="0" data-pick="${l.事}">${esc(l.文)}</span>`:esc(l.文)});
   shut();
   $('ye').innerHTML=`<header><h1>${h.号}</h1>${h.目.map(t=>`<p>${esc(t)}</p>`).join('')}</header><div class="wen">${o}</div>
-  <section class="zheng"><h2>本回所证</h2><ul>${h.证.map(z=>`<li><b>${esc(z.名.replace(/_/g,''))}</b><p>${esc(z.说.replace(/\n/g,''))}</p><details><summary>看 Lean 原证</summary><pre>${esc(z.码)}</pre></details></li>`).join('')}</ul>
+  <section class="zheng"><h2>本回所证</h2><ul>${h.证.map(z=>`<li><b>${esc(z.名.replace(/_/g,''))}</b><p>${esc(z.说.replace(/\n/g,''))}</p><details><summary>展看 Lean 原证</summary><pre>${esc(z.码)}</pre></details></li>`).join('')}</ul>
   <details><summary>本回校记</summary><div class="xiao">${esc(h.校.replace(/\*\*|`/g,''))}</div></details></section>
-  <div class="fan">${k>1?`<a href="#hui-${k-1}">上一回</a>`:'<span></span>'}${k<H.length?`<a href="#hui-${k+1}">下一回</a>`:'<span>后面的还在写</span>'}</div>`;
+  <div class="fan">${k>1?`<a href="#hui-${k-1}">上一回</a>`:'<span></span>'}${k<H.length?`<a href="#hui-${k+1}">下一回</a>`:'<span>下回待续</span>'}</div>`;
 }
 function mark(){
   const e=S[pick],a=new Set(e?e.因.map(c=>c.事):[]),b=new Set(e?e.果:[]),d=new Set(out>=0?S[out].牵:[]);
   document.querySelectorAll('.ju').forEach(x=>{const i=+x.dataset.pick;x.className='ju'+(i===pick?' on':a.has(i)?' yin1':b.has(i)?' guo':'')+(d.has(i)?' duan':'')+(i===out?' chou':'')});
   const g=$('pi');g.className=e?'':'kong';
-  if(!e)g.innerHTML='<h2>点一句带圈的话</h2><p>这里会写出它从哪里来，又牵出什么。</p><p>蓝底是它的前因，红底是它的后果，都标在正文里。</p>';
+  if(!e)g.innerHTML='<h2>点一句朱圈</h2><p>旁批将示其前因与后事。</p><p>石青为所自来，朱砂为所牵动，皆映于正文之中。</p>';
   else{
     const y={};e.因.forEach(c=>(y[c.事]??=[]).push(c.述));
     g.innerHTML=`<button id="guan" data-guan>收起</button><h2>${esc(e.文)}</h2>
-    <div class="y"><h3>从哪里来</h3>${e.因.length?`<ul>${Object.entries(y).map(([i,t])=>go(i,`${hn(i)}。因此${esc(t.join('，'))}`)).join('')}</ul>`:'<p>平地起的一笔，不靠前文。</p>'}</div>
-    <div class="g"><h3>牵出什么</h3>${e.果.length?`<ul>${e.果.map(i=>go(i,hn(i))).join('')}</ul>`:'<p>到目前写成的几回为止，还没有下文。</p>'}</div>
-    <button class="btn${out===pick?' x':''}" data-chou="${pick}">${out===pick?'放回这一句':'抽去这一句'}</button>`}
+    <div class="y"><h3>前因</h3>${e.因.length?`<ul>${Object.entries(y).map(([i,t])=>go(i,`${hn(i)}。因此${esc(t.join('，'))}`)).join('')}</ul>`:'<p>平地起的一笔，不系前文。</p>'}</div>
+    <div class="g"><h3>后事</h3>${e.果.length?`<ul>${e.果.map(i=>go(i,hn(i))).join('')}</ul>`:'<p>写至此回，后事尚未发端。</p>'}</div>
+    <button class="btn${out===pick?' x':''}" data-chou="${pick}">${out===pick?'放回此句':'抽去此句'}</button>`}
   const s=$('dai');s.hidden=out<0||$('v-du').hidden;
-  if(out>=0)s.innerHTML=`<span>已抽去「${esc(S[out].文)}」，全书 ${S[out].牵.length} 处走不通，本回 ${S[out].牵.filter(i=>S[i].回===cur).length} 处</span><button data-chou="${out}">放回去</button>`;
+  if(out>=0)s.innerHTML=`<span>已抽去「${esc(S[out].文)}」，全卷 ${S[out].牵.length} 处无以为继，本回 ${S[out].牵.filter(i=>S[i].回===cur).length} 处</span><button data-chou="${out}">复原</button>`;
 }
 function turn(i){pick=i;const k='#hui-'+S[i].回;if(location.hash!==k){history.pushState(null,'',k);route(false)}else mark();
   const x=$('s'+i);if(x){x.scrollIntoView({block:innerWidth<=1100?'start':'center'})}}
 
-/* 家谱 */
+/* 世系 */
 const dead=new Set(D.亡),nv=new Set(D.女);
 function tree(){
   const seen=new Set(),kids=p=>[...new Set(D.亲.filter(x=>x[0]===p).map(x=>x[1]))],pa=p=>D.亲.filter(x=>x[1]===p).map(x=>x[0]);
@@ -297,8 +303,8 @@ function tree(){
 tree();
 
 /* 判词 */
-{const y=D.判.filter(p=>p.应).length;$('zong').textContent=`宝玉看过便忘，我们替他记账。册子上共 ${D.判.length} 条断言，写到${H[H.length-1].号}，${y?`应验了 ${y} 条`:'一条也还没有应验'}。`;
-$('ce').innerHTML=D.判.map(p=>{const n=p.人.join('、')||'全书终局';return`<article><p class="ce">${esc(p.册)}</p><h2>${esc(n)}</h2>${p.画?`<p class="hua">画着${esc(p.画)}</p>`:''}<div class="ci kai">${p.词.map(esc).join('<br>')}</div><p>${esc(p.解)}</p><p class="ming">预言${p.命.map(t=>esc(t.replace('已亡故','亡故'))).join('，')}<br><small>${p.应?'已应验':'尚未应验'}。<a href="https://github.com/Ramirez0291/book-into-proof/issues/new?title=${encodeURIComponent('判词另解：'+n)}">我有别的解法</a></small></p></article>`}).join('')}
+{const y=D.判.filter(p=>p.应).length;$('zong').textContent=`宝玉梦中阅过即忘，此间替他逐条存账。簿上凡 ${D.判.length} 条断言，写至${H[H.length-1].号}，${y?`已应验 ${y} 条`:'尚未有一条应验'}。`;
+$('ce').innerHTML=D.判.map(p=>{const n=p.人.join('、')||'全书终局';return`<article><p class="ce">${esc(p.册)}</p><h2>${esc(n)}</h2>${p.画?`<p class="hua">画着${esc(p.画)}</p>`:''}<div class="ci kai">${p.词.map(esc).join('<br>')}</div><p>${esc(p.解)}</p><p class="ming">预言${p.命.map(t=>esc(t.replace('已亡故','亡故'))).join('，')}<small>${p.应?'<span class="yin-tag">已应验</span>':'待应验 · '}<a href="https://github.com/Ramirez0291/book-into-proof/issues/new?title=${encodeURIComponent('判词另解：'+n)}">我有异解</a></small></p></article>`}).join('')}
 
 function route(top=true){
   const h=location.hash.slice(1),m=h.match(/^hui-(\d+)$/),k=m&&H[m[1]-1]?+m[1]:0,v=k?'du':h==='jiapu'?'jia':h==='panci'?'pan':'juan';

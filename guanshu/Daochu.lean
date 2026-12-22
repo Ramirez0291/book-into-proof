@@ -140,8 +140,8 @@ unsafe def «导出» : CommandElabM Unit := do
   IO.FS.writeFile "_site/stone/index.html" («页».replace "/*全书数据*/null" («数据».compress.replace "</" "<\\/"))
   -- 上一层暂时只有这一本书，直接转过去
   IO.FS.writeFile "_site/index.html" <| "<!DOCTYPE html><html lang=\"zh-Hans\"><meta charset=\"utf-8\">" ++
-    "<title>石头记因果图</title><meta http-equiv=\"refresh\" content=\"0;url=stone/\">" ++
-    "<a href=\"stone/\">石头记因果图</a></html>\n"
+    "<title>石头记 · 观书</title><meta http-equiv=\"refresh\" content=\"0;url=stone/\">" ++
+    "<a href=\"stone/\">石头记 · 观书</a></html>\n"
   logInfo s!"{«回列».size} 回，{«句».size} 圈句，已写入 _site/stone/index.html"
 
 #eval unsafe «导出»
